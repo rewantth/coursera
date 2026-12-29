@@ -7,11 +7,28 @@ A git and GitHub practice exercise from February 2023, with one short Python scr
 | Path | Description |
 | --- | --- |
 | [examples/example.py](examples/example.py) | The script from the exercise. It prints one line. |
-| [tests/test_example.py](tests/test_example.py) | Checks that running the script prints the line and that loading it prints nothing. |
+| [tools/git_walkthrough.py](tools/git_walkthrough.py) | Replays the exercise in a throwaway folder, one step at a time. |
+| [tests/](tests/) | pytest tests for the script and the walkthrough. |
 
-## Run it
+## Git walkthrough
 
-You need Python 3.
+The walkthrough repeats the main steps of the exercise so you can practise them without touching a real repository. It makes a working repository and a second, bare one that stands in for GitHub, then commits, pushes and clones between them. It prints each git command and its output, and it does not use the network or change your git settings.
+
+You need Python 3.10 or newer and git 2.32 or newer.
+
+```
+python tools/git_walkthrough.py
+```
+
+Press Enter to run each step, or type `q` to stop. By default the folder is temporary and is removed at the end. To look around afterwards, give it a new or empty folder:
+
+```
+python tools/git_walkthrough.py --keep practice
+```
+
+`--no-pause` runs all six steps without waiting.
+
+## Run the script
 
 ```
 python examples/example.py
@@ -30,7 +47,7 @@ python -m pip install pytest
 python -m pytest
 ```
 
-GitHub Actions runs the same tests on pull requests and on pushes to `main`.
+GitHub Actions runs the tests and the walkthrough on Ubuntu and Windows, for pull requests and pushes to `main`.
 
 ## History
 
